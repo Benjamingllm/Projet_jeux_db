@@ -42,7 +42,6 @@ def consommer_effet(effet, character):
     character.take_damage(effet['damages'])
     print(f"{character.name} subit {effet['damages']} dégâts suite à l'effet {effet['name']}")
     effet['ticks'] -= 1 
-
     time.sleep(3)
 
 def team_is_dead(team):
@@ -61,13 +60,12 @@ def team_attack(monster,team,db,username):
 def monster_drop(monster,db,username,team):
     if random.randint(1,10) <= monster.drop['rate']*10:
         items = get_items(db)
-        print(items)
         drop = find_item(items,monster.drop['name'])
-        print(f"Le monstre a laissé tomber {drop}")
+        print(f"Le monstre a laissé tomber {drop['name']}")
         player_db = get_collection(db,"players")
         player = player_db.find_one({"username": username}) 
         add_item_to_inventory(player, drop, player_db, db)
-        items = items_bought(db,username)
+        items = items_stored(db,username)
         modify_stats(team,items)
     else:
         print("Le monstre n'a rien laissé tomber")

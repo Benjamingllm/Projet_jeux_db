@@ -3,7 +3,8 @@ from pymongo import MongoClient
 client = MongoClient("mongodb://localhost:27017/")
 db = client["Game"]
 
-
+def insert_inventory():
+    inventory = db.create_collection("inventory")
 def insert_characters():
     characters = db['characters']
     characters.insert_many([
@@ -49,4 +50,6 @@ def insert_shop():
         {"name":"bague de puissance","price": 120, "atk":15,"def": 0, "multiplier":1.8},
         {"name":"amulette de résilience","price": 180, "atk":0,"def": 25, "multiplier":2.2}
     ])
+
+insert_inventory()
 

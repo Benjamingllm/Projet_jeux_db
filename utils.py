@@ -71,10 +71,7 @@ def save_score(db,username, score):
     scoreboard = get_collection(db,"scoreboard")
     player_list = get_collection(db,"players")
     scoreboard.insert_one({"username":username, "score" :score})
-    if player_list.find_one({"username": username}) is None:
-        player_list.insert_one({"username": username, "monney": score})
-    else :
-        update_money(player_list,username,score)
+    update_money(player_list,username,score)
 
 def update_money(collection,username,money):
     collection.update_one({"username": username}, {"$inc": {"monney": money}})
@@ -183,7 +180,7 @@ def modify_stats(team,items):
     split_stats(team,atk,defense)
     return multiplier
 
-def items_bought(db,username):
+def items_stored(db,username):
     inventory_db = get_collection(db,'inventory')
     player_inventory_db = list(inventory_db.find({'username' : username}))
     items = []
@@ -213,3 +210,7 @@ def split_stats(team,atk,defense):
     for character in team:
         character.atk += atk/3
         character.defense += defense/3
+
+def add_player(db,username,player_list):
+    player_list = get_collection(db,"players")
+    player_list.insert_one({"username": username, "monney": 0})

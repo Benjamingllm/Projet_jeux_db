@@ -22,7 +22,7 @@ def create_team(db,username):
         #on retire des personnage disponible le personage choisi
         available_characters.remove(character)
     #modifie les stat en fonction des items dans l'inventaire
-    items = items_bought(db,username)
+    items = items_stored(db,username)
     multiplier = modify_stats(team,items)
     return team , multiplier
     
@@ -64,6 +64,8 @@ def launch_fight(db,team,multiplier,username):
 def play_game(db):
     #demande le nom
     username = ask_username()
+    player_list = get_collection(db,"players")
+    add_player(db,username,player_list)
     #crée l'equipe
     team,multiplier =create_team(db,username)
     #lance le combat
