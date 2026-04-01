@@ -1,0 +1,51 @@
+from pymongo import MongoClient
+
+client = MongoClient("mongodb://localhost:27017/")
+db = client["Game"]
+
+
+def insert_characters():
+    characters = db['characters']
+    characters.insert_many([
+        {"name": "Paladin rouge","max_pv": 140, "atk": 40, "def": 45},  
+        {"name": "Sorcière Sage","max_pv": 100, "atk": 55, "def": 25},  
+        {"name": "Voleuse Agile","max_pv": 110, "atk": 45, "def": 30},  
+        {"name": "Deadeye Protecteur","max_pv": 130, "atk": 50, "def": 35},  
+        {"name": "Sirène Enchanteresse","max_pv": 105, "atk": 50, "def": 28},  
+        {"name": "Hellcaster Mystique","max_pv": 115, "atk": 53, "def": 27},  
+        {"name": "Princesse Courageuse","max_pv": 120, "atk": 42, "def": 38}, 
+        {"name": "Alchimiste Brillant","max_pv": 95,  "atk": 48, "def": 22},  
+        {"name": "Acolyte Dévoué","max_pv": 100, "atk": 38, "def": 30},  
+        {"name": "Gardien de la Lumière","max_pv": 135, "atk": 46, "def": 40}   
+    ])
+
+
+def insert_monsters():
+    monsters = db["monsters"]
+    monsters.insert_many([
+        {"name": "Colonel Goulie","max_pv": 120,"atk": 40, "def": 35},
+        {"name": "Capitaine Goulie","max_pv": 100,"atk": 35, "def": 30},
+        {"name": "Lieutenant Goulie","max_pv": 85,"atk": 30, "def": 25},
+        {"name": "Fantassin Goulie","max_pv": 70,"atk": 25, "def": 20},
+        {"name": "Recrue Goulie","max_pv": 60,"atk": 20, "def": 15},
+        {"name": "Sentinelle du Donjon","max_pv": 110, "atk": 35, "def": 40},
+        {"name": "Gardien des chaînes","max_pv": 130, "atk": 40, "def": 45},
+        {"name": "Veilleur des Cellules","max_pv": 100, "atk": 38, "def": 35},
+        {"name": "Surveillant Sombre","max_pv": 120, "atk": 42, "def": 38},
+        {"name": "Griffon Errant","max_pv": 90,  "atk": 40, "def": 28},
+        {"name": "Chimère Mineure","max_pv": 85,  "atk": 38, "def": 32},
+        {"name": "Sorcier Déchu","max_pv": 75,  "atk": 45, "def": 20},
+        {"name": "Elementaire Souterrain","max_pv": 100, "atk": 40, "def": 40},
+        {"name": "Spectre du Hall","max_pv": 65,  "atk": 30, "def": 22}
+    ])
+
+
+def insert_shop():
+    shop = db["shop"]
+    shop.insert_many([
+        {"name":"cape d'avarice","price": 100, "atk":0,"def": 20, "multiplier":2.0},
+        {"name":"épée de la tempête","price": 150, "atk":20,"def": 0, "multiplier":1.5},
+        {"name":"armure du colosse","price": 200, "atk":0,"def": 30, "multiplier":2.5},
+        {"name":"bague de puissance","price": 120, "atk":15,"def": 0, "multiplier":1.8},
+        {"name":"amulette de résilience","price": 180, "atk":0,"def": 25, "multiplier":2.2}
+    ])
