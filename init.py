@@ -23,20 +23,20 @@ def insert_characters():
 def insert_monsters():
     monsters = db["monsters"]
     monsters.insert_many([
-        {"name": "Colonel Goulie","max_pv": 120,"atk": 40, "def": 35},
-        {"name": "Capitaine Goulie","max_pv": 100,"atk": 35, "def": 30},
-        {"name": "Lieutenant Goulie","max_pv": 85,"atk": 30, "def": 25},
-        {"name": "Fantassin Goulie","max_pv": 70,"atk": 25, "def": 20},
-        {"name": "Recrue Goulie","max_pv": 60,"atk": 20, "def": 15},
-        {"name": "Sentinelle du Donjon","max_pv": 110, "atk": 35, "def": 40},
-        {"name": "Gardien des chaînes","max_pv": 130, "atk": 40, "def": 45},
-        {"name": "Veilleur des Cellules","max_pv": 100, "atk": 38, "def": 35},
-        {"name": "Surveillant Sombre","max_pv": 120, "atk": 42, "def": 38},
-        {"name": "Griffon Errant","max_pv": 90,  "atk": 40, "def": 28},
-        {"name": "Chimère Mineure","max_pv": 85,  "atk": 38, "def": 32},
-        {"name": "Sorcier Déchu","max_pv": 75,  "atk": 45, "def": 20},
-        {"name": "Elementaire Souterrain","max_pv": 100, "atk": 40, "def": 40},
-        {"name": "Spectre du Hall","max_pv": 65,  "atk": 30, "def": 22}
+        {"name": "Colonel Goulie","max_pv": 120,"atk": 40, "def": 35,"drop" : {'name': "cape d'avarice", "rate": 0.8}},
+        {"name": "Capitaine Goulie","max_pv": 100,"atk": 35, "def": 30, "drop" : {'name': "épée de la tempête", "rate": 0.2}},
+        {"name": "Lieutenant Goulie","max_pv": 85,"atk": 30, "def": 25, "drop" : {'name': "armure du colosse", "rate": 0.6}},
+        {"name": "Fantassin Goulie","max_pv": 70,"atk": 25, "def": 20, "drop" : {'name': "bague de puissance", "rate": 0.5}},
+        {"name": "Recrue Goulie","max_pv": 60,"atk": 20, "def": 15, "drop" : {'name': "amulette de résilience", "rate": 0.4}},
+        {"name": "Sentinelle du Donjon","max_pv": 110, "atk": 35, "def": 40, "drop" : {'name': "cape d'avarice", "rate": 0.5}},
+        {"name": "Gardien des chaînes","max_pv": 130, "atk": 40, "def": 45, "drop" : {'name': "épée de la tempête", "rate": 0.9}},
+        {"name": "Veilleur des Cellules","max_pv": 100, "atk": 38, "def": 35, "drop" : {'name': "bague de puissance", "rate": 0.5}},
+        {"name": "Surveillant Sombre","max_pv": 120, "atk": 42, "def": 38, "drop" : {'name': "armure du colosse", "rate": 0.1}},
+        {"name": "Griffon Errant","max_pv": 90,  "atk": 40, "def": 28, "drop" : {'name': "amulette de résilience", "rate": 0.5}},
+        {"name": "Chimère Mineure","max_pv": 85,  "atk": 38, "def": 32, "drop" : {'name': "cape d'avarice", "rate": 0.2}},
+        {"name": "Sorcier Déchu","max_pv": 75,  "atk": 45, "def": 20, "drop" : {'name': "épée de la tempête", "rate": 0.5}},
+        {"name": "Elementaire Souterrain","max_pv": 100, "atk": 40, "def": 40, "drop" : {'name': "bague de puissance", "rate": 0.3}},
+        {"name": "Spectre du Hall","max_pv": 65,  "atk": 30, "def": 22, "drop" : {'name': "amulette de résilience", "rate": 0.6}}
     ])
 
 
@@ -49,3 +49,4 @@ def insert_shop():
         {"name":"bague de puissance","price": 120, "atk":15,"def": 0, "multiplier":1.8},
         {"name":"amulette de résilience","price": 180, "atk":0,"def": 25, "multiplier":2.2}
     ])
+

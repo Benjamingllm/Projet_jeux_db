@@ -9,16 +9,16 @@ def wave_update(wave,multiplier):
 def select_monster(db):
     monsters = get_monster(db)
     monster = random.choice(monsters)
-    monster = Monster(monster['def'],monster['atk'],monster['name'],monster['max_pv'])
+    monster = Monster(monster['def'],monster['atk'],monster['name'],monster['max_pv'],monster['drop'])
     return monster
 
 
 
-def combat_phase(monster,team):
+def combat_phase(monster,team,db,username):
     while monster.is_dead() == False and team_is_dead(team) == False:
         time.sleep(1)
         team_effects_apply(team)
-        team_attack(monster,team)
+        team_attack(monster,team,db,username)
         monster_attack(monster,team)
     if monster.is_dead():
         return True
@@ -51,12 +51,29 @@ def team_is_dead(team):
             return False
     return True
 
-def team_attack(monster,team):
+def team_attack(monster,team,db,username):
     for characters in team:
         characters.attack(monster)
         if monster.is_dead():
-            return 
+            monster_drop(monster,db,username,team)
+            return
         
+def monster_drop(monster,db,username,team):
+    if random.randint(1,10) <= monster.drop['rate']*10:
+        items = get_items(db)
+        print(items)
+        drop = find_item(items,monster.drop['name'])
+        print(f"Le monstre a laissé tomber {drop}")
+        player_db = get_collection(db,"players")
+        player = player_db.find_one({"username": username}) 
+        add_item_to_inventory(player, drop, player_db, db)
+        items = items_bought(db,username)
+        modify_stats(team,items)
+    else:
+        print("Le monstre n'a rien laissé tomber")
+
+
+
 def monster_attack(monster,team):
     target = random.choice(team)
     if is_applying_effect():

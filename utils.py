@@ -135,10 +135,9 @@ def open_shop(db):
     bought = ask_buy(items)
     #verifier si on a l'agent et ajouter l'item
     if buyable(player,bought):
-        buy(player,bought,player_db,db)
+        add_item_to_inventory(player,bought,player_db,db)
     else:
         print("Vous n'avez pas les fonds nécessaire")
-    print(bought)
     
 def get_items(db):
     items_db = get_collection(db,'shop').find()
@@ -164,12 +163,53 @@ def ask_buy(items):
     choice = int(choice)
     return items[choice-1]
 
+def find_item(items,name):
+    for item in items:
+        if item['name'] == name:
+            return item
+
 def buyable(player,item):
     return player['monney'] >= item['price']
 
-def buy(player,item,player_db,db):
+def add_item_to_inventory(player,item,player_db,db):
     player_db.update_one({"username": player["username"]}, {"$inc": {"monney": -item["price"]}})
-    print(player['monney'])
     inv = get_collection(db,'inventory')
     inv.insert_one({"username": player['username'], 'item' : item})
 
+def modify_stats(team,items):
+    atk = atk_sum(items)
+    defense = def_sum(items)
+    multiplier = multiplier_sum(items)
+    split_stats(team,atk,defense)
+    return multiplier
+
+def items_bought(db,username):
+    inventory_db = get_collection(db,'inventory')
+    player_inventory_db = list(inventory_db.find({'username' : username}))
+    items = []
+    for item in player_inventory_db:
+        items.append(item['item'])
+    return items
+
+def atk_sum(items):
+    sum = 0
+    for item in items:
+        sum += item['atk']
+    return sum
+
+def def_sum(items):
+    sum = 0
+    for item in items:
+        sum += item['def']
+    return sum
+
+def multiplier_sum(items):
+    sum = 0
+    for item in items:
+        sum += item['multiplier']
+    return sum
+
+def split_stats(team,atk,defense):
+    for character in team:
+        character.atk += atk/3
+        character.defense += defense/3

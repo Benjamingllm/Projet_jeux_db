@@ -19,13 +19,13 @@ class Character :
 
 class Monster : 
 
-    def __init__(self,defense,atk,name,max_pv):
+    def __init__(self,defense,atk,name,max_pv,drop):
         self.defense = defense
         self.atk = atk
         self.name = name
         self.max_pv = max_pv
         self.current_pv = max_pv
-
+        self.drop = drop
     def attack(self,cible):
         cible.current_pv -= (self.atk - cible.defense if self.atk>cible.defense else 1)
         print(f"{self.name} attaque {cible.name}, il reste {cible.current_pv if not cible.is_dead() else 0 } pv à votre personnage")
