@@ -51,5 +51,14 @@ def insert_shop():
         {"name":"amulette de résilience","price": 180, "atk":0,"def": 25, "multiplier":2.2}
     ])
 
-insert_inventory()
-
+if __name__ == "__main__":
+    # relançable sans doublons : les données du jeu repartent de zéro,
+    # les joueurs, leurs inventaires et les scores sont gardés
+    for collection in ["characters", "monsters", "shop"]:
+        db.drop_collection(collection)
+    insert_characters()
+    insert_monsters()
+    insert_shop()
+    if "inventory" not in db.list_collection_names():
+        insert_inventory()
+    print("Base de données « Game » prête : personnages, monstres et boutique ajoutés.")
