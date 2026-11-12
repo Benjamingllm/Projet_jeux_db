@@ -41,16 +41,18 @@ def add_character(character,team):
 """Combat"""
 def launch_fight(db,team,multiplier,username):
     wave = 0
+    kills = 0
     while not team_is_dead(team):
         
-        #selection d'un monstre aléatoire
-        monster = select_monster(db)
+        #selection d'un monstre aléatoire, plus fort à chaque monstre tué
+        monster = select_monster(db,kills)
         #afficher ses caractéristiques et attendre
         display_monster(monster)
         time.sleep(3)
         #phase de combat
         if combat_phase(monster,team,db,username):
             print("Monstre tué")
+            kills += 1
             #mise a jour du compteur de vague
             wave = wave_update(wave,multiplier)
         else :
@@ -74,21 +76,21 @@ def play_game(db):
     save_score(db,username, score)
     #affiche le classement
     display_scoreboard(db)
-    #reviens au menu
-    principal_menu()
 
 
 def principal_menu():
     choices = {
         '1' : play_game,
         '2' : display_scoreboard,
-        '3' : lambda _ : exit(),
         '4' : display_money,
         '5': open_shop
     }
     db = open_db()
+    # le menu revient après chaque action, jusqu'à ce qu'on choisisse de quitter (3)
     choice = ask_choices()
-    choices[choice](db)
+    while choice != '3':
+        choices[choice](db)
+        choice = ask_choices()
 
 
 

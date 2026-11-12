@@ -126,13 +126,18 @@ def open_shop(db):
     username = ask_username()
     player_db = get_collection(db,"players")
     player = player_db.find_one({"username": username}) 
+    if player is None:
+        print("Utilisateur non trouvé.")
+        return
     #afficher les items a vendre 
     display_shop(items)
     #proposer achat
     bought = ask_buy(items)
-    #verifier si on a l'agent et ajouter l'item
+    #verifier si on a l'agent, payer et ajouter l'item
     if buyable(player,bought):
-        add_item_to_inventory(player,bought,player_db,db)
+        update_money(player_db,username,-bought["price"])
+        add_item_to_inventory(player,bought,db)
+        print(f"Vous avez acheté {bought['name']}")
     else:
         print("Vous n'avez pas les fonds nécessaire")
     
@@ -168,8 +173,7 @@ def find_item(items,name):
 def buyable(player,item):
     return player['monney'] >= item['price']
 
-def add_item_to_inventory(player,item,player_db,db):
-    player_db.update_one({"username": player["username"]}, {"$inc": {"monney": -item["price"]}})
+def add_item_to_inventory(player,item,db):
     inv = get_collection(db,'inventory')
     inv.insert_one({"username": player['username'], 'item' : item})
 
@@ -201,6 +205,9 @@ def def_sum(items):
     return sum
 
 def multiplier_sum(items):
+    # sans objet le multiplicateur vaut 1, sinon chaque monstre tué rapporterait 0 point
+    if not items:
+        return 1
     sum = 0
     for item in items:
         sum += item['multiplier']
@@ -213,4 +220,6 @@ def split_stats(team,atk,defense):
 
 def add_player(db,username,player_list):
     player_list = get_collection(db,"players")
-    player_list.insert_one({"username": username, "monney": 0})
+    # un seul document par pseudo : sinon le joueur était recréé à chaque partie
+    if player_list.find_one({"username": username}) is None:
+        player_list.insert_one({"username": username, "monney": 0})
